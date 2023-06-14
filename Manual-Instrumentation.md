@@ -3,10 +3,10 @@
    #include <src_tracer/_after_instrument.h>
    ```
 2. Add macros to the respective code blocks. A list of all macros is given below.
-3. Add `_TRACE_OPEN(fname)` and optionally `_TRACE_CLOSE` to the main function.
+3. Add `_TRACE_OPEN(fname)` and `_TRACE_CLOSE` to the main function.
 
 For an example instrumentation, run the `instrumenter.py` on
-the original `checksum.c` (instructions below).
+the original `checksum.c` (instructions in README.md).
 The `instrumenter.py` also creates a sqlite database to store all functions together with their
 `num` as `cflow_functions.db`.
 
