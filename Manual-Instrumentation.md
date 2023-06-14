@@ -1,6 +1,6 @@
 1. Add to each source file
    ```C
-   #include "src_tracer.h"
+   #include <src_tracer/_after_instrument.h>
    ```
 2. Add macros to the respective code blocks. A list of all macros is given below.
 3. Add `_TRACE_OPEN(fname)` and optionally `_TRACE_CLOSE` to the main function.
