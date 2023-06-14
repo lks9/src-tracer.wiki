@@ -13,13 +13,16 @@ The `instrumenter.py` also creates a sqlite database to store all functions toge
 ### Assertion Checking
 
 You can add assertions anywhere to the sources, either to the original files
-or after the instrumentation process. Assertions have the form:
+or after the instrumentation process. Usage:
 
 ```
-_RETRACE_ASSERT("some name", bool_expr);
+#include <src_tracer/ghost.h>
+ASSERT(bool_expr);
+ASSUME(bool_expr);
+PROPOSE("some name", bool_expr);
 ```
 
-Assertions are checked when retracing and are ignored otherwise.
+Assertions, assumptions and propositions are ignored when not in retrace mode. Assertions are checked after retracing. Assumptions are added as constraint while retracing. Propositions are inactive when running `retrace.py` unless you enable them with `--assert "some name"` or `--assume "some name"`.
 
 
 ### Trace Format
