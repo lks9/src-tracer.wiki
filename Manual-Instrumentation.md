@@ -10,21 +10,6 @@ the original `checksum.c` (instructions in README.md).
 The `instrumenter.py` also creates a sqlite database to store all functions together with their
 `num` as `cflow_functions.db`.
 
-### Assertion Checking
-
-You can add assertions anywhere to the sources, either to the original files
-or after the instrumentation process. Usage:
-
-```C
-#include <src_tracer/ghost.h>
-ASSERT(bool_expr);
-ASSUME(bool_expr);
-PROPOSE("some name", bool_expr);
-```
-
-Assertions, assumptions and propositions are ignored when not in retrace mode. Assertions are checked after retracing. Assumptions are added as constraint while retracing. Propositions are inactive when running `retrace.py` unless you enable them with `--assert "some name"` or `--assume "some name"`.
-
-
 ### Trace Format
 
 The instrumentation consists of macros added to the source code.
@@ -62,3 +47,18 @@ There was another variant which emitted
 space then a sequence of `T` and `N`. However, we observed that the number
 of loop iterations for most loops is not high enough to make it significant.
 Moreover, a sequence of `T` and `N` can be stored more efficient in the binary trace format.
+
+
+### Assertion Checking
+
+You can add assertions anywhere to the sources, either to the original files
+or after the instrumentation process. Usage:
+
+```C
+#include <src_tracer/ghost.h>
+ASSERT(bool_expr);
+ASSUME(bool_expr);
+PROPOSE("some name", bool_expr);
+```
+
+Assertions, assumptions and propositions are ignored when not in retrace mode. Assertions are checked after retracing. Assumptions are added as constraint while retracing. Propositions are inactive when running `retrace.py` unless you enable them with `--assert "some name"` or `--assume "some name"`.
