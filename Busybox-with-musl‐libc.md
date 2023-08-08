@@ -13,7 +13,7 @@ Tested: busybox v1.34 and musl v1.2.3
 * Patch musl: In `config.mak` add `-lsrc_tracer` to `LIBCC`.
 In `src/string/strlen.c`, `src/string/strchrnul.c` and
 `src/string/stpcpy.c` replace `#ifdef __GNUC__` by `#if false`.
-The latter is a workaround for angr to ignore address alignments (see angr/angr#3883).
+The latter is a workaround for angr to ignore address alignments (see [angr#3883](https://github.com/angr/angr/issues/3883)).
 
 * Make (text trace mode) and install:
   ```bash
